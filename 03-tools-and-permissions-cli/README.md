@@ -8,6 +8,7 @@ The same flow as [`03-tools-and-permissions/`](../03-tools-and-permissions/), dr
 - Answer pauses with `ant beta:sessions:events send`: `user.custom_tool_result` and `user.tool_confirmation`
 - Read `stop_reason` to know whether the turn is over (`requires_action` means keep reading)
 - Update an agent by editing its file and running `ant apply` again — the plan shows the diff, and the agent gets a new version
+- Restrict the web tools with `allowed_domains` in the frontmatter, and the sandbox's network with `networking: limited` in the environment file
 
 ## Tools in the frontmatter
 
@@ -36,6 +37,32 @@ tools:
 You are an inventory assistant. Use the lookup_stock tool for stock levels.
 ```
 
+## Web and network restrictions
+
+Which sites the agent may read, and which hosts its sandbox may reach, are two reviewable diffs:
+
+```yaml
+# agent.md frontmatter — the tool's own list (a domain covers its subdomains)
+      - name: web_fetch
+        enabled: true
+        allowed_domains:
+          - wikipedia.org
+        max_content_tokens: 5000
+```
+
+```yaml
+# environment-limited.yaml — the sandbox and the web tools (exact hosts; quote the wildcard)
+config:
+  type: cloud
+  networking:
+    type: limited
+    allowed_hosts:
+      - wikipedia.org
+      - "*.wikipedia.org"
+```
+
+A web tool's `allowed_domains` must fit inside a `limited` environment's `allowed_hosts`, or `ant beta:sessions create` fails with a 400.
+
 ## Answering from the shell
 
 ```bash
@@ -48,7 +75,7 @@ To approve calls by hand instead, attach an interactive terminal: `ant beta:sess
 ## Files
 
 - `tools_and_permissions_cli.ipynb` — step-by-step notebook
-- `environment.yaml` / `agent.md` — written by the notebook (`agent.md` ends with `bash` under `auto`, its final state)
+- `environment.yaml` / `environment-limited.yaml` / `agent.md` — written by the notebook, committed in their final state (`agent.md` ends with `bash` under `auto` and `web_fetch` limited to `wikipedia.org`)
 - `claude-lock.json` — written by `ant apply`; gitignored in this repo
 
 ## Setup

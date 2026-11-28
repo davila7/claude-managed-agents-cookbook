@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://platform.claude.com/schemas/ant/beta/environment.json
+name: tools-permissions-env-limited-cli
+config:
+  type: cloud
+  networking:
+    type: limited
+    allowed_hosts:
+      - wikipedia.org
+      - "*.wikipedia.org"
