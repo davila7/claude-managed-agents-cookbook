@@ -7,7 +7,10 @@ tools:
       - name: web_search
         enabled: false
       - name: web_fetch
-        enabled: false
+        enabled: true
+        allowed_domains:
+          - wikipedia.org
+        max_content_tokens: 5000
       - name: bash
         permission_policy:
           type: auto

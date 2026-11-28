@@ -9,6 +9,8 @@ Your client takes part in the agent's turn: run custom tools in your own system,
 - Answer pauses: `user.custom_tool_result` for custom tools, `user.tool_confirmation` for `always_ask`
 - Read `stop_reason` on `session.status_idle` to know whether the turn is really over
 - Let the server judge each call with the `auto` policy, and switch to it by updating the agent (new version)
+- Restrict the web tools to specific sites with `allowed_domains` / `blocked_domains`
+- Restrict the sandbox's network with a `limited` environment and `allowed_hosts`, and see how the two layers must agree
 
 ## Two kinds of pause
 
@@ -46,9 +48,30 @@ Answering each call as its event arrives (instead of waiting for the `requires_a
 
 Custom tools aren't governed by permission policies — your code decides whether to run them.
 
+## Web and network restrictions
+
+Two layers, set in two places:
+
+| Layer | Where | Governs | Matching |
+|---|---|---|---|
+| `allowed_domains` / `blocked_domains` | The web tool's `configs` entry on the agent | That tool only | A domain covers itself and its subdomains |
+| `networking: limited` + `allowed_hosts` | The environment | The sandbox (`bash`) **and** the web tools | Exact host; `*.example.com` for subdomains |
+
+```python
+{"name": "web_fetch", "enabled": True, "allowed_domains": ["wikipedia.org"], "max_content_tokens": 5000}
+```
+
+```python
+"networking": {"type": "limited", "allowed_hosts": ["wikipedia.org", "*.wikipedia.org"]}
+```
+
+- A fetch outside the tool's list comes back to the agent as an error result (`url_not_allowed`); your client sees no exception.
+- A web tool's `allowed_domains` must fit inside a `limited` environment's `allowed_hosts`, or creating the session fails with a 400.
+- A host listed in `allowed_hosts` is open to the sandbox too. There is one list per environment.
+
 ## Files
 
-- `tools_and_permissions.ipynb` — inventory agent with a custom `lookup_stock` tool and `bash` under `always_ask`, then `auto`
+- `tools_and_permissions.ipynb` — inventory agent with a custom `lookup_stock` tool and `bash` under `always_ask`, then `auto`; then `web_fetch` limited to one site, and a `limited` network environment
 
 ## Setup
 
