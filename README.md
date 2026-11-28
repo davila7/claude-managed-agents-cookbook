@@ -10,8 +10,8 @@ Practical Jupyter notebooks for learning [Claude Managed Agents](https://platfor
 |--------|------------------|
 | [`01-basics/`](01-basics/) | Core flow with the Python SDK: create environment → agent → session → stream events |
 | [`01-basics-cli/`](01-basics-cli/) | The same core flow with the `ant` CLI: version-controlled files + `ant apply`, stream-first from the terminal |
-| [`02-multi-turn/`](02-multi-turn/) | Keep a session alive across turns with the Python SDK; context preserved automatically |
-| [`02-multi-turn-cli/`](02-multi-turn-cli/) | The same multi-turn flow with the `ant` CLI: one reused session + a `chat()` helper |
+| [`02-multi-turn/`](02-multi-turn/) | Keep a session alive across turns with the Python SDK; context preserved automatically; live text previews |
+| [`02-multi-turn-cli/`](02-multi-turn-cli/) | The same multi-turn flow with the `ant` CLI: one reused session + a `chat()` helper; live text previews |
 | [`03-tools-and-permissions/`](03-tools-and-permissions/) | Custom tools and permission policies: answer the agent mid-turn, read `stop_reason`; restrict web access and the sandbox's network |
 | [`03-tools-and-permissions-cli/`](03-tools-and-permissions-cli/) | The same with `ant`: tool and network config in version-controlled files, updates through `ant apply` |
 | [`04-files/`](04-files/) | Upload and mount files into the sandbox, add files mid-session, download the agent's outputs |
