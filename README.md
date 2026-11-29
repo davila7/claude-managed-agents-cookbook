@@ -18,8 +18,8 @@ Practical Jupyter notebooks for learning [Claude Managed Agents](https://platfor
 | [`04-files-cli/`](04-files-cli/) | The same with `ant files` and `ant beta:sessions:resources` |
 | [`05-session-control/`](05-session-control/) | Budgets and usage, `system.message`, interrupt + redirect, reconnect without missing events, resume at the cap |
 | [`05-session-control-cli/`](05-session-control-cli/) | The same with `ant beta:sessions update / retrieve / archive` and `ant ... events list` |
-| [`06-subagents/`](06-subagents/) | The `multiagent` block: a lead delegates to specialist subagents, each in its own session thread |
-| [`06-subagents-cli/`](06-subagents-cli/) | The same with `ant`: subagents referenced by file path, `ant beta:sessions:threads` |
+| [`06-subagents/`](06-subagents/) | The `multiagent` block: a lead delegates to specialist subagents, each in its own session thread; an advisor for a second opinion mid-turn |
+| [`06-subagents-cli/`](06-subagents-cli/) | The same with `ant`: subagents referenced by file path, `ant beta:sessions:threads`; an advisor in the frontmatter |
 | [`07-dynamic-workflows/`](07-dynamic-workflows/) | The agent writes a workflow that runs many agents in phases; follow the run to the end |
 | [`07-dynamic-workflows-cli/`](07-dynamic-workflows-cli/) | The same with `ant`: workflows enabled in `agent.md`, the run followed from the shell |
 
