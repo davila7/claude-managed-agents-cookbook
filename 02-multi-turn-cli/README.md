@@ -7,6 +7,7 @@ The same multi-turn flow as [`02-multi-turn/`](../02-multi-turn/), driven from t
 - Create **one session** and reuse it across turns — the crux of multi-turn
 - Conversation history is kept **server-side**; you never resend previous turns
 - Wrap the per-turn stream-first choreography in a reusable `chat()` helper
+- Live previews: render the agent's text while the model is still writing it
 
 ## The pattern
 
@@ -31,6 +32,22 @@ chat("How many moons does it have?")     # context preserved automatically
 ```
 
 > **Why Python, not `%%bash`?** ant's `{name}<` process-substitution needs bash ≥ 4.1, but macOS ships bash 3.2; and `--format jsonl` buffers until the stream ends when piped. Reading `--format json` from Python `subprocess` is portable, delivers each event as it arrives, and `json.loads` parses it into the same shape the SDK yields.
+
+## Live previews
+
+An `agent.message` arrives only after the model has finished writing it. Add `--event-delta agent.message` to the stream command and the text arrives in fragments first:
+
+```bash
+ant beta:sessions:events stream --session-id "$SESSION_ID" --format json --event-delta agent.message
+```
+
+| Event | Meaning |
+|---|---|
+| `event_start` | A message is about to be written; carries the id it will have |
+| `event_delta` | The next fragment of that message's text |
+| `agent.message` | The complete message: always the record of truth |
+
+Previews are best effort and never stored, so the notebook's `chat_live()` prints fragments as they come and then reconciles with the complete message.
 
 ## Session status reference
 
