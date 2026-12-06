@@ -21,7 +21,7 @@ docs/            PDF guides
 - **Interfaces**, authored in this order, each only where it has something to teach:
   - `sdk/`: Python SDK notebook. Every recipe that runs sessions has it.
   - `cli/`: the same flow with the `ant` CLI (version-controlled `environment.yaml` + `agent.md` reconciled with `ant apply --yes --lock-file claude-lock.json`, stream-first from the shell). Its README links back to `../sdk/` and mirrors its concepts.
-  - `terraform/`: `main.tf` plus a notebook that runs `terraform apply`, reads `terraform output -json` and runs the session with the SDK. Terraform only defines resources (agents, environments, vaults, skills, deployments); sessions are not Terraform resources. So it belongs in the Deploy recipes (Part V), and in an earlier recipe only if the HCL itself is the point.
+  - `terraform/`: `main.tf` plus a notebook that runs `terraform` through a small `tf()` subprocess helper, reads `terraform output -json` and runs the session with the SDK (precedent: `recipes/09-terraform-basics/terraform/`). Create resources with `deletion_protection = false` so the notebook's final `terraform destroy` works in one step. Terraform only defines resources (agents, environments, vaults, skills, deployments); sessions are not Terraform resources. So it belongs in the Deploy recipes (Part V), and in an earlier recipe only if the HCL itself is the point.
 - **Platforms** are a second dimension, used only in the Deploy recipes: one subfolder per platform (`terraform/aws/`, `terraform/google-cloud/`, `vercel/`, …). A platform either hosts the agent (Claude API, AWS, Google Cloud, Bedrock) or hosts the app that talks to it (Vercel, Cloudflare, Azure). Add a platform only when the official docs back it, and keep the Platforms table in the root `README.md` in sync.
 - **Parts** (I Core flow, II Capabilities, III Control, IV Orchestration, V Deploy) exist only as groupings in the root `README.md` table. Folders stay flat and numbered under `recipes/`, so a recipe can change part without moving.
 - CLI notebooks run `ant` through `subprocess` for streaming (`--format json`, parsed per top-level `}`; `jsonl` buffers when piped) and set `TERM=dumb` in the setup cell
@@ -34,6 +34,7 @@ docs/            PDF guides
 cp .env.example .env   # then add ANTHROPIC_API_KEY
 pip install "anthropic>=1.13" python-dotenv jupyter
 brew install anthropics/tap/ant   # cli/ notebooks need ant >= 1.40 (`ant apply`)
+# terraform/ notebooks need Terraform >= 1.11 and TF_VAR_organization_id in .env
 ```
 
 Notebooks install their own deps in the first cell via `%pip install -q ...`.
