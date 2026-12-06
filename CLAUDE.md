@@ -4,24 +4,35 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Purpose
 
-A cookbook of Jupyter notebooks for learning Claude Managed Agents. Each numbered folder covers a specific topic, progressing from basics to advanced patterns. Notebooks are designed to be executed cell by cell with explanations between code sections.
+A cookbook of runnable recipes for Claude Managed Agents. Each recipe answers one "how do I…" question and runs on its own. It is a cookbook, not a course: no required reading order, no exercises or review questions. Notebooks are executed cell by cell with explanations between code sections.
 
 ## Structure convention
 
-- Folders are numbered (`01-basics/`, `02-multi-turn/`, etc.) and self-contained
-- Each folder has a `README.md` and one or more `.ipynb` notebooks
-- **Every topic ships in two flavors: SDK first, then CLI.** For topic `NN-x`, author the Python-SDK module `NN-x/` first, then a companion `NN-x-cli/` that teaches the *same* flow with the `ant` CLI (version-controlled `environment.yaml` + `agent.md` reconciled with `ant apply --yes --lock-file claude-lock.json`, stream-first from the shell). The CLI README links back to the SDK one and mirrors its concepts.
-  - Precedent: every module from `01-basics/` + `01-basics-cli/` through `07-dynamic-workflows/` + `07-dynamic-workflows-cli/`
-  - CLI notebooks run `ant` through `subprocess` for streaming (`--format json`, parsed per top-level `}`; `jsonl` buffers when piped) and set `TERM=dumb` in the setup cell
-- Shared fictitious datasets live in `sample-data/` (e.g. `sample-data/contracts/`, used by modules 04, 06, 07)
-- A single `.env` at the **project root** is shared by all notebooks — never put `.env` inside a subfolder
+```
+00-start-here/   setup, core concepts, conventions (said once, linked from recipes)
+recipes/         NN-<topic>/README.md + one subfolder per interface
+reference/       lookup only: interfaces side by side, troubleshooting
+sample-data/     fictitious datasets shared by recipes
+docs/            PDF guides
+```
+
+- One content type per page: `recipes/` are runnable how-tos, `reference/` is lookup with no narrative, `00-start-here/` holds setup and concepts. Link between them instead of repeating.
+- **A recipe is `recipes/NN-topic/`** with a short `README.md` (what it solves, an interface table, cost, sample data, navigation line) and one subfolder per **interface**. Each interface folder is self-contained: its own `README.md`, notebook and config files.
+- **Interfaces**, authored in this order, each only where it has something to teach:
+  - `sdk/`: Python SDK notebook. Every recipe that runs sessions has it.
+  - `cli/`: the same flow with the `ant` CLI (version-controlled `environment.yaml` + `agent.md` reconciled with `ant apply --yes --lock-file claude-lock.json`, stream-first from the shell). Its README links back to `../sdk/` and mirrors its concepts.
+  - `terraform/`: `main.tf` plus a notebook that runs `terraform apply`, reads `terraform output -json` and runs the session with the SDK. Terraform only defines resources (agents, environments, vaults, skills, deployments); sessions are not Terraform resources. So it belongs in the Deploy recipes (Part V), and in an earlier recipe only if the HCL itself is the point.
+- **Parts** (I Core flow, II Capabilities, III Control, IV Orchestration, V Deploy) exist only as groupings in the root `README.md` table. Folders stay flat and numbered under `recipes/`, so a recipe can change part without moving.
+- CLI notebooks run `ant` through `subprocess` for streaming (`--format json`, parsed per top-level `}`; `jsonl` buffers when piped) and set `TERM=dumb` in the setup cell
+- Shared datasets live in `sample-data/` (e.g. `sample-data/contracts/`, used by recipes 04, 06, 07). From an interface folder the path is `../../../sample-data/`.
+- A single `.env` at the **project root** is shared by all notebooks. Never put `.env` inside a subfolder.
 
 ## Environment setup
 
 ```bash
 cp .env.example .env   # then add ANTHROPIC_API_KEY
 pip install "anthropic>=1.13" python-dotenv jupyter
-brew install anthropics/tap/ant   # CLI notebooks need ant >= 1.40 (`ant apply`)
+brew install anthropics/tap/ant   # cli/ notebooks need ant >= 1.40 (`ant apply`)
 ```
 
 Notebooks install their own deps in the first cell via `%pip install -q ...`.
@@ -32,16 +43,17 @@ Notebooks install their own deps in the first cell via `%pip install -q ...`.
 - **create once, reuse IDs**: `environments.create()` and `agents.create()` are setup steps, not per-run steps; production code would persist these IDs
 - **version pinning**: sessions reference `agent.id` + `agent.version` explicitly
 - **termination check**: event loops break on `session.status_terminated`, and on `session.status_idle` only when its `stop_reason` says the turn is over (`end_turn`); `requires_action` means the client must answer (tool result / confirmation) and keep reading
-- **lockfile stays local**: `claude-lock.json` holds org/workspace ids and is gitignored; CLI notebooks read resource ids from it
+- **local state stays local**: `claude-lock.json` holds org/workspace ids and is gitignored; CLI notebooks read resource ids from it. Terraform state (`*.tfstate`) is gitignored too, since it stores system prompts in plain text; `.terraform.lock.hcl` is committed
 - **dotenv**: notebooks load `.env` via `find_dotenv()` so the root file is found regardless of notebook location
 
-## Adding a new section
+## Adding a recipe or an interface
 
-1. Create a new numbered folder (e.g., `02-multi-turn/`)
-2. Add a `README.md` explaining what the section covers and the concepts introduced
-3. Write the notebook with alternating markdown (concept explanation) and code cells
-4. Update the structure table in the root `README.md`
-5. The last markdown cell of each notebook should summarize the flow and point to the next section
+1. New recipe: create `recipes/NN-topic/` with the recipe `README.md` (copy the shape of an existing one) and the `sdk/` interface first
+2. New interface for an existing recipe: add the subfolder and a row to the recipe README's interface table
+3. Write the notebook with alternating markdown (concept explanation) and code cells; it must create everything it needs and clean up after itself
+4. Update the recipe table in the root `README.md` (the part, the row, and the SDK / CLI / Terraform columns)
+5. The last markdown cell of each notebook summarizes the flow and points to related recipes
+6. Mark beta or version-sensitive facts with ⚠️ (the Terraform provider is in beta)
 
 ## SDK and model defaults
 
