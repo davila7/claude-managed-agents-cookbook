@@ -31,8 +31,27 @@ A recipe is a folder with one subfolder per **interface**: the same result, reac
 | | 10 | Versions and rollouts *(planned)* | Pin sessions to an agent version, import existing agents, handle drift and deletion protection | | | 🔜 |
 | | 11 | Scheduled deployments *(planned)* | Start sessions on a schedule | | | 🔜 |
 | | 12 | CI pipeline *(planned)* | Plan on pull request, apply on merge | | | 🔜 |
+| | 13 | Cloud platforms *(planned)* | Deploy the same agent on another platform by changing the Terraform provider: Claude Platform on AWS, Google Cloud, Amazon Bedrock | | | 🔜 |
+| | 14 | Ship the app *(planned)* | Host the app that creates sessions and reads the stream: Vercel, Cloudflare, Azure | 🔜 | | |
 
 ✅ available · 🔜 planned · — not applicable (the recipe is about running sessions, which the interface doesn't cover)
+
+### Platforms
+
+Recipes 13 and 14 get one subfolder per platform, added as each platform supports it. A platform plays one of two roles: it hosts the **agent** (where the agent and environment are defined), or it hosts your **app** (the code that creates sessions and reads the stream).
+
+| Platform | Role | Status | Goes in |
+|---|---|---|---|
+| Claude API | Agent | ✅ what recipes 01–07 use | every recipe |
+| Claude Platform on AWS | Agent | 🔜 supported by the Terraform provider ⚠️ beta | `13-cloud-platforms/terraform/aws/` |
+| Google Cloud | Agent | 🔜 supported by the Terraform provider ⚠️ beta | `13-cloud-platforms/terraform/google-cloud/` |
+| Amazon Bedrock | Agent | 🔜 supported by the Terraform provider with its own resource types ⚠️ beta | `13-cloud-platforms/terraform/bedrock/` |
+| Azure | Agent | Not in the Terraform provider docs yet. Add it to recipe 13 when it is supported | `13-cloud-platforms/terraform/azure/` |
+| Vercel | App | 🔜 to verify: event streaming within function time limits | `14-ship-the-app/vercel/` |
+| Cloudflare | App | 🔜 to verify: event streaming within function time limits | `14-ship-the-app/cloudflare/` |
+| Azure | App | 🔜 to verify | `14-ship-the-app/azure/` |
+
+When a platform gains support, add its row here and its subfolder to the recipe. Don't add a platform the official docs don't back.
 
 ### The three interfaces
 
