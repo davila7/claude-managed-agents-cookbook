@@ -16,4 +16,13 @@ venv/
 node_modules/
 
 # Files the notebooks download from sessions
-*/outputs/
+**/outputs/
+
+# Terraform — state holds system prompts and ids in plain text; keep it local.
+# Do commit .terraform.lock.hcl: it pins the provider release.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!example.tfvars
+crash.log
