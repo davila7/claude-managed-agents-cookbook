@@ -46,7 +46,17 @@ go install github.com/anthropics/anthropic-cli/cmd/ant@latest    # anywhere with
 
 If you install it while a Jupyter kernel is running, restart the kernel so the new binary is on `PATH`.
 
-**4. Open a notebook**
+**4. For the `terraform/` notebooks: install Terraform**
+
+You need [Terraform](https://developer.hashicorp.com/terraform/install) **1.11 or later**, and your organization's UUID in the root `.env`:
+
+```bash
+TF_VAR_organization_id=00000000-0000-0000-0000-000000000000
+```
+
+Find it on the [Organization settings](https://platform.claude.com/settings/organization) page of the Claude Console, or in the output of `ant auth status`.
+
+**5. Open a notebook**
 
 ```bash
 jupyter lab

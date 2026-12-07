@@ -22,4 +22,4 @@ Both notebooks reach the same result. Each one creates its own environment and a
 
 ---
 
-[← 06 · Subagents](../06-subagents/) · [All recipes](../../README.md#recipes) · [Reference →](../../reference/)
+[← 06 · Subagents](../06-subagents/) · [All recipes](../../README.md#recipes) · [09 · Terraform basics →](../09-terraform-basics/)
