@@ -32,7 +32,7 @@ docs/            PDF guides
 
 ```bash
 cp .env.example .env   # then add ANTHROPIC_API_KEY
-pip install "anthropic>=1.13" python-dotenv jupyter
+pip install "anthropic>=2.18" python-dotenv jupyter
 brew install anthropics/tap/ant   # cli/ notebooks need ant >= 1.40 (`ant apply`)
 # terraform/ notebooks need Terraform >= 1.11 and TF_VAR_organization_id in .env
 ```
@@ -60,7 +60,7 @@ Notebooks install their own deps in the first cell via `%pip install -q ...`.
 ## SDK and model defaults
 
 - SDK: `anthropic` Python package (`client.beta.agents`, `client.beta.environments`, `client.beta.sessions`)
-- SDK version: `anthropic>=1.13` (needed for `multiagent_20261001`, workflow-run events, session budgets)
+- SDK version: `anthropic>=2.18`, the latest release as of 2026-12-07. This is a learning cookbook, so notebooks track the latest SDK: raise this minimum when a newer release is out (`multiagent_20261001`, workflow-run events and session budgets first shipped in 1.13)
 - Default model: `claude-opus-5-5`
 - Effort: set via the object form of `model`, e.g. `{"id": "claude-opus-5-5", "effort": "high"}`
 - Docs: https://platform.claude.com/docs/en/managed-agents/overview
