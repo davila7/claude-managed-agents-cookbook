@@ -5,7 +5,7 @@ terraform {
     anthropic = {
       # The only official source address for this provider.
       source  = "anthropics/anthropic"
-      version = "~> 0.1.0"
+      version = ">= 0.1.0"
     }
   }
 }

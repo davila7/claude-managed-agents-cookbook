@@ -28,7 +28,7 @@ One `.env` at the project root is shared by every notebook. Notebooks find it wi
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -U "anthropic>=1.13" python-dotenv jupyter
+pip install -U "anthropic>=2.18" python-dotenv jupyter
 ```
 
 In VS Code, pick `.venv` as the notebook kernel (**Select Kernel → Python Environments → .venv**).

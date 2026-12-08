@@ -87,7 +87,7 @@ That is why Terraform lives in Part V and not in every recipe: it changes how yo
 ```bash
 cp .env.example .env               # then set ANTHROPIC_API_KEY=sk-ant-...
 python3 -m venv .venv && source .venv/bin/activate
-pip install -U "anthropic>=1.13" python-dotenv jupyter
+pip install -U "anthropic>=2.18" python-dotenv jupyter
 jupyter lab recipes/01-basics/sdk/hello_world.ipynb
 ```
 

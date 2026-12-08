@@ -3,7 +3,7 @@
 
 provider "registry.terraform.io/anthropics/anthropic" {
   version     = "0.1.0"
-  constraints = "~> 0.1.0"
+  constraints = ">= 0.1.0"
   hashes = [
     "h1:50u8j7BiUwBSjXG8Bmb4RbgmYHQ8pK8Zhep0I2pTD80=",
     "h1:OAm5eVlM7Nd72cQeurYJ+0o18u+zZBD1PSZX6bFdG00=",
