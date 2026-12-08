@@ -57,6 +57,13 @@ Notebooks install their own deps in the first cell via `%pip install -q ...`.
 5. The last markdown cell of each notebook summarizes the flow and points to related recipes
 6. Mark beta or version-sensitive facts with ⚠️ (the Terraform provider is in beta)
 
+## PDF guides
+
+`docs/` holds a step-by-step guide as two PDFs, English and Spanish, that describe the setup, the repo layout and every recipe. They go out of date whenever the repo changes.
+
+- After every important change (a new recipe or interface, a change to the folder structure, the setup steps or the required versions, or to what a recipe shows in the Console), ask the user whether the PDFs should be updated. Ask; don't update them unprompted and don't skip the question.
+- The PDFs are built by hand with ReportLab; there is no generator script in the repo. Update both languages together and keep the existing design (cover, footer with the author's handles, section numbering).
+
 ## SDK and model defaults
 
 - SDK: `anthropic` Python package (`client.beta.agents`, `client.beta.environments`, `client.beta.sessions`)
