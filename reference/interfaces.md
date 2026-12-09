@@ -14,6 +14,19 @@ The cookbook reaches the same results through three interfaces. They don't cover
 
 A Terraform recipe therefore has two halves: HCL defines the resources, and a notebook reads `terraform output` and runs the session with the SDK.
 
+### Terraform or OpenTofu
+
+[OpenTofu](https://opentofu.org/) runs the same `main.tf` with the same provider plugin. ⚠️ Anthropic's provider docs name Terraform only; the rows below were verified with OpenTofu 1.13.11 and provider 0.1.0 in [recipe 09](../recipes/09-terraform-basics/opentofu/).
+
+| | Terraform | OpenTofu |
+|---|---|---|
+| Binary | `terraform` | `tofu` |
+| Provider registry | `registry.terraform.io` | `registry.opentofu.org` |
+| Provider signature on `init` | Verified | Skipped: the registry holds no signing keys for this provider. Checksums in the lock file are still enforced |
+| `.terraform.lock.hcl` entry | `registry.terraform.io/anthropics/anthropic` | `registry.opentofu.org/anthropics/anthropic`. One lock file can't serve both tools |
+| `main.tf`, state file name, `TF_VAR_*`, commands and flags | — | The same |
+| Folder in a recipe | `terraform/` | `opentofu/` |
+
 ## The same agent in three formats
 
 An agent with the built-in toolset and web search turned off.
