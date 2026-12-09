@@ -32,8 +32,8 @@ provider "anthropic" {
 # Where the agent's tools run: an isolated cloud container with outbound
 # internet access, the same environment recipe 01 creates with the SDK.
 resource "anthropic_beta_environment" "sandbox" {
-  name        = "terraform-basics-env"
-  description = "Cloud sandbox for the Terraform basics recipe."
+  name        = "opentofu-basics-env"
+  description = "Cloud sandbox for the OpenTofu basics recipe."
 
   config = {
     cloud = {
@@ -52,8 +52,8 @@ resource "anthropic_beta_environment" "sandbox" {
 # An agent bundles a model, a system prompt, and tools. Every change
 # publishes a new server-side version, exported as `version`.
 resource "anthropic_beta_agent" "assistant" {
-  name        = "Terraform Basics Agent"
-  description = "Hello-world agent defined in Terraform."
+  name        = "OpenTofu Basics Agent"
+  description = "Hello-world agent defined in OpenTofu."
 
   model = {
     id = "claude-opus-5-5"
@@ -83,7 +83,7 @@ output "agent_version" {
   value = anthropic_beta_agent.assistant.version
 }
 
-# Sessions aren't Terraform resources. This output renders the body for
+# Sessions aren't OpenTofu resources. This output renders the body for
 # the SDK's `sessions.create()`, pinned to the version just applied.
 output "session_request" {
   value = jsonencode({
