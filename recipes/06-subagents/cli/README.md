@@ -37,10 +37,24 @@ ant beta:sessions:threads:events stream --session-id "$SID" --thread-id "$THREAD
 ant beta:sessions:threads archive --session-id "$SID" --thread-id "$THREAD_ID"
 ```
 
+## Advisor
+
+An advisor is the third member of the `multiagent` block. It needs no file of its own, only a model id in the agent's frontmatter (`planner.md`):
+
+```yaml
+multiagent:
+  type: multiagent_20261001
+  advisor:
+    type: enabled
+    model: claude-opus-5-5
+```
+
+Each consultation is a short thread named `anthropic.advisor`. With `claude-opus-5-5` as the advisor, your client sees the advice as `redacted`.
+
 ## Files
 
 - `subagents_cli.ipynb` — step-by-step notebook
-- `agent.md`, `liability-reviewer.md`, `renewal-reviewer.md`, `environment.yaml` — written by the notebook
+- `agent.md`, `liability-reviewer.md`, `renewal-reviewer.md`, `planner.md`, `environment.yaml` — written by the notebook
 - `claude-lock.json` — written by `ant apply`; gitignored
 
 ## Setup
