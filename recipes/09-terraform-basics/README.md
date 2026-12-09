@@ -7,7 +7,7 @@
 | Interface | What it shows | Run |
 |---|---|---|
 | [`terraform/`](terraform/) — Terraform ⚠️ beta | `main.tf` with the provider, an environment and an agent; `init`, `plan`, `apply`, outputs, a new agent version, `destroy` | [`terraform_basics.ipynb`](terraform/terraform_basics.ipynb) |
-| [`opentofu/`](opentofu/) — OpenTofu ⚠️ beta, not named in Anthropic's provider docs | The same `main.tf` run with `tofu`, and what differs: the registry, the skipped signature check, the lock file | [`opentofu_basics.ipynb`](opentofu/opentofu_basics.ipynb) |
+| [`opentofu/`](opentofu/) — OpenTofu ⚠️ beta, not named in Anthropic's provider docs | The same HCL run with `tofu`, and what differs: the registry, the skipped signature check, the lock file | [`opentofu_basics.ipynb`](opentofu/opentofu_basics.ipynb) |
 
 There is no `sdk/` or `cli/` folder here: creating the same agent with SDK calls or with `ant apply` is recipe [01 · Basics](../01-basics/). Terraform defines the agent and the environment, and the notebook runs the session with the SDK, because sessions aren't Terraform resources. How the interfaces differ is in [reference/interfaces.md](../../reference/interfaces.md).
 

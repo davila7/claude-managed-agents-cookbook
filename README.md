@@ -109,7 +109,7 @@ The full setup, including the `ant` CLI for the `cli/` notebooks and Terraform o
 │       └── cli/         ← ant CLI notebook + agent.md + environment.yaml
 │   └── 09-terraform-basics/
 │       ├── terraform/   ← main.tf + notebook that applies it and runs a session
-│       └── opentofu/    ← the same main.tf, run with OpenTofu
+│       └── opentofu/    ← the same HCL, run with OpenTofu
 ├── reference/           ← lookup: interfaces side by side, troubleshooting
 ├── sample-data/         ← fictitious data shared by recipes
 ├── docs/                ← PDF guides

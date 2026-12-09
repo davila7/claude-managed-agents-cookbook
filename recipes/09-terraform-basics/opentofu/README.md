@@ -1,13 +1,13 @@
 # 09 - Terraform Basics (OpenTofu)
 
-The recipe from [`../terraform/`](../terraform/), run with [OpenTofu](https://opentofu.org/), the open-source fork of Terraform. Same `main.tf`, same provider plugin, the `tofu` binary instead of `terraform`. The notebook applies the configuration and runs a session with the Python SDK.
+The recipe from [`../terraform/`](../terraform/), run with [OpenTofu](https://opentofu.org/), the open-source fork of Terraform. Same HCL, same provider plugin, the `tofu` binary instead of `terraform`. The notebook applies the configuration and runs a session with the Python SDK.
 
 > ⚠️ The provider is in beta (`anthropics/anthropic` 0.1.x), and Anthropic's [provider docs](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform) name Terraform only. This folder was verified by running it end to end with OpenTofu 1.13.11 on 2026-12-09.
 
 ## What you'll build
 
 ```
-main.tf            →  environment + agent as code (identical to ../terraform/main.tf)
+main.tf            →  environment + agent as code
 tofu init          →  install the provider from registry.opentofu.org
 tofu plan          →  see what would change; changes nothing
 tofu apply         →  create or update; ids recorded in state
@@ -21,7 +21,7 @@ tofu destroy       →  delete the environment, archive the agent
 | | Terraform | OpenTofu |
 |---|---|---|
 | Binary | `terraform` | `tofu` |
-| `main.tf` | — | Identical, no edits |
+| `main.tf` | — | The same HCL. Only the names and descriptions of the two resources differ, to tell them apart in the Console |
 | Registry the provider comes from | `registry.terraform.io` | `registry.opentofu.org` |
 | Provider files | — | The same: all 19 checksums in Terraform's lock file are also in OpenTofu's |
 | Provider signature on `init` | Verified | ⚠️ Skipped |
@@ -39,7 +39,7 @@ tofu destroy       →  delete the environment, archive the agent
 ## Files
 
 - `opentofu_basics.ipynb` — step-by-step notebook: init, plan, apply, session, new version, destroy
-- `main.tf` — a copy of `../terraform/main.tf`; the notebook checks that the two are identical
+- `main.tf` — the provider, the environment (`opentofu-basics-env`), the agent (`OpenTofu Basics Agent`) and the outputs
 - `.terraform.lock.hcl` — the pinned provider release for the OpenTofu registry (committed)
 - `terraform.tfstate`, `.terraform/` — written by OpenTofu; gitignored
 
