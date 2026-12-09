@@ -11,6 +11,7 @@ Your client takes part in the agent's turn: run custom tools in your own system,
 - Let the server judge each call with the `auto` policy, and switch to it by updating the agent (new version)
 - Restrict the web tools to specific sites with `allowed_domains` / `blocked_domains`
 - Restrict the sandbox's network with a `limited` environment and `allowed_hosts`, and see how the two layers must agree
+- Keep the agent working while a slow custom tool runs, with `async_tools` on the session ⚠️ beta
 
 ## Two kinds of pause
 
@@ -69,9 +70,28 @@ Two layers, set in two places:
 - A web tool's `allowed_domains` must fit inside a `limited` environment's `allowed_hosts`, or creating the session fails with a 400.
 - A host listed in `allowed_hosts` is open to the sandbox too. There is one list per environment.
 
+## Async tools ⚠️ beta
+
+In a regular session a custom tool call that waits on you blocks the turn: the agent does nothing else, and a new `user.message` is rejected with a 400 until you send the result. Turn async tools on when you create the session and the agent keeps working and answering while the call is open:
+
+```python
+client.beta.sessions.create(
+    agent={"type": "agent", "id": agent.id, "version": agent.version},
+    environment_id=environment.id,
+    async_tools={"type": "enabled"},   # can't be changed afterward
+    budget={"type": "limit", "max_list_cost": {"amount": "100", "currency": "USD"}},
+)
+```
+
+- Nothing changes on the tool or the agent, and there are no new events. Run the slow tool in a thread and send one `user.custom_tool_result` when it's done.
+- The notebook runs the same turn twice, with a 20-second tool. Regular session: the second question is rejected. Async session: it is answered in about 5 seconds, and the slow result is reported when it arrives.
+- Needs `anthropic>=2.19` and a model that supports async tools. Verified with `claude-opus-5-5` on 2026-12-09.
+- A pending approval holds one call, not the agent. Read [Use async tools safely](https://platform.claude.com/docs/en/managed-agents/async-tools-safety) before relying on `always_ask` for a risky step.
+- Docs: [Async tools in Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/async-tools). The Messages API has [its own async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools) (`status: "running"` results and a wait tool); that mechanism doesn't apply here.
+
 ## Files
 
-- `tools_and_permissions.ipynb` — inventory agent with a custom `lookup_stock` tool and `bash` under `always_ask`, then `auto`; then `web_fetch` limited to one site, and a `limited` network environment
+- `tools_and_permissions.ipynb` — inventory agent with a custom `lookup_stock` tool and `bash` under `always_ask`, then `auto`; then `web_fetch` limited to one site, a `limited` network environment, and a slow tool run with and without async tools
 
 ## Setup
 

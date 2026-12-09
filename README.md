@@ -24,7 +24,7 @@ _Updated 2026-12-09._
 | | 08, 10, 11, 12 | 🔜 Planned |
 | | 13 Cloud platforms, 14 Ship the app | 🔜 Planned; see [Platforms](#platforms) for what each platform supports |
 
-Next up: recipe 10 (versions and rollouts).
+Recipe 03 (SDK) now has a section on async tools ⚠️ beta, which needs `anthropic>=2.19`. Next up: recipe 10 (versions and rollouts).
 
 ## Recipes
 
@@ -34,7 +34,7 @@ A recipe is a folder with one subfolder per **interface**: the same result, reac
 |---|---|---|---|---|---|---|
 | **I · Core flow** | 01 | [Basics](recipes/01-basics/) | Run one agent end to end: environment → agent → session → stream | [✅](recipes/01-basics/sdk/) | [✅](recipes/01-basics/cli/) | — |
 | | 02 | [Multi-turn](recipes/02-multi-turn/) | Keep a session alive across messages, with live text previews | [✅](recipes/02-multi-turn/sdk/) | [✅](recipes/02-multi-turn/cli/) | — |
-| **II · Capabilities** | 03 | [Tools and permissions](recipes/03-tools-and-permissions/) | Run custom tools, approve tool calls, restrict web and network access | [✅](recipes/03-tools-and-permissions/sdk/) | [✅](recipes/03-tools-and-permissions/cli/) | — |
+| **II · Capabilities** | 03 | [Tools and permissions](recipes/03-tools-and-permissions/) | Run custom tools, approve tool calls, restrict web and network access, keep working while a slow tool runs | [✅](recipes/03-tools-and-permissions/sdk/) | [✅](recipes/03-tools-and-permissions/cli/) | — |
 | | 04 | [Files](recipes/04-files/) | Mount files into the sandbox and download the agent's outputs | [✅](recipes/04-files/sdk/) | [✅](recipes/04-files/cli/) | — |
 | **III · Control** | 05 | [Session control](recipes/05-session-control/) | Cap spend, steer, interrupt, reconnect and resume a session | [✅](recipes/05-session-control/sdk/) | [✅](recipes/05-session-control/cli/) | — |
 | **IV · Orchestration** | 06 | [Subagents](recipes/06-subagents/) | Have a lead agent delegate to specialist subagents | [✅](recipes/06-subagents/sdk/) | [✅](recipes/06-subagents/cli/) | — |
@@ -89,7 +89,7 @@ That is why Terraform lives in Part V and not in every recipe: it changes how yo
 ```bash
 cp .env.example .env               # then set ANTHROPIC_API_KEY=sk-ant-...
 python3 -m venv .venv && source .venv/bin/activate
-pip install -U "anthropic>=2.18" python-dotenv jupyter
+pip install -U "anthropic>=2.19" python-dotenv jupyter
 jupyter lab recipes/01-basics/sdk/hello_world.ipynb
 ```
 
