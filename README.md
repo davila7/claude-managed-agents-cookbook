@@ -15,12 +15,12 @@ Each recipe answers one "how do I…" question and runs on its own. Pick the one
 
 ## Status
 
-_Updated 2026-12-06._
+_Updated 2026-12-09._
 
 | Part | Recipes | Status |
 |---|---|---|
 | **I–IV · Run agents** | 01–07, each with `sdk/` and `cli/` | ✅ 14 notebooks available |
-| **V · Deploy** | 09 Terraform basics | ✅ Available. Run end to end against the Claude API with provider `anthropics/anthropic` 0.1.0 |
+| **V · Deploy** | 09 Terraform basics | ✅ Available with Terraform and with OpenTofu. Both run end to end against the Claude API with provider `anthropics/anthropic` 0.1.0 |
 | | 08, 10, 11, 12 | 🔜 Planned |
 | | 13 Cloud platforms, 14 Ship the app | 🔜 Planned; see [Platforms](#platforms) for what each platform supports |
 
@@ -40,7 +40,7 @@ A recipe is a folder with one subfolder per **interface**: the same result, reac
 | **IV · Orchestration** | 06 | [Subagents](recipes/06-subagents/) | Have a lead agent delegate to specialist subagents | [✅](recipes/06-subagents/sdk/) | [✅](recipes/06-subagents/cli/) | — |
 | | 07 | [Dynamic workflows](recipes/07-dynamic-workflows/) | Let the agent write a workflow that runs many agents in phases | [✅](recipes/07-dynamic-workflows/sdk/) | [✅](recipes/07-dynamic-workflows/cli/) | — |
 | **V · Deploy** | 08 | Agents as code *(planned)* | Define the same agent three ways and keep its ids: SDK calls, `ant apply`, Terraform | | 🔜 | 🔜 |
-| | 09 | [Terraform basics](recipes/09-terraform-basics/) | `terraform apply` an environment and agent, then run a session with the SDK | | | [✅](recipes/09-terraform-basics/terraform/) |
+| | 09 | [Terraform basics](recipes/09-terraform-basics/) | `terraform apply` an environment and agent, then run a session with the SDK | | | [✅](recipes/09-terraform-basics/terraform/) · [OpenTofu ✅](recipes/09-terraform-basics/opentofu/) |
 | | 10 | Versions and rollouts *(planned)* | Pin sessions to an agent version, import existing agents, handle drift and deletion protection | | | 🔜 |
 | | 11 | Scheduled deployments *(planned)* | Start sessions on a schedule | | | 🔜 |
 | | 12 | CI pipeline *(planned)* | Plan on pull request, apply on merge | | | 🔜 |
@@ -74,7 +74,9 @@ When a platform gains support, add its row here and its subfolder to the recipe.
 | **`ant` CLI** | Yes, with files reconciled by `ant apply` | Yes | `cli/` |
 | **Terraform** ⚠️ beta | Yes, with HCL and `terraform apply` | No. Sessions aren't Terraform resources; run them with the SDK or `ant` | `terraform/` |
 
-That is why Terraform lives in Part V and not in every recipe: it changes how you *define and ship* an agent, not how you talk to it. Details and a side-by-side of the three formats are in [reference/interfaces.md](reference/interfaces.md).
+That is why Terraform lives in Part V and not in every recipe: it changes how you *define and ship* an agent, not how you talk to it.
+
+**OpenTofu** runs the same HCL with the same provider, so it is a variant of the Terraform interface and not a fourth one. Recipe 09 has an [`opentofu/`](recipes/09-terraform-basics/opentofu/) folder that runs the flow with `tofu` and shows what differs. ⚠️ Anthropic's provider docs name Terraform only. Details and a side-by-side of the three formats are in [reference/interfaces.md](reference/interfaces.md).
 
 ### If you're new, a good order
 
@@ -91,7 +93,7 @@ pip install -U "anthropic>=2.18" python-dotenv jupyter
 jupyter lab recipes/01-basics/sdk/hello_world.ipynb
 ```
 
-The full setup, including the `ant` CLI for the `cli/` notebooks and Terraform for the `terraform/` ones, is in [Start here](00-start-here/). If a call fails, see [Troubleshooting](reference/troubleshooting.md).
+The full setup, including the `ant` CLI for the `cli/` notebooks and Terraform or OpenTofu for the `terraform/` and `opentofu/` ones, is in [Start here](00-start-here/). If a call fails, see [Troubleshooting](reference/troubleshooting.md).
 
 **Step-by-step guide (PDF):** [English](docs/Claude-Managed-Agents-Guide-EN.pdf) · [Español](docs/Claude-Managed-Agents-Guia-ES.pdf). It covers what Managed Agents is, VS Code setup, and what to watch on platform.claude.com while you run each recipe.
 
@@ -106,7 +108,8 @@ The full setup, including the `ant` CLI for the `cli/` notebooks and Terraform f
 │       ├── sdk/         ← Python SDK notebook
 │       └── cli/         ← ant CLI notebook + agent.md + environment.yaml
 │   └── 09-terraform-basics/
-│       └── terraform/   ← main.tf + notebook that applies it and runs a session
+│       ├── terraform/   ← main.tf + notebook that applies it and runs a session
+│       └── opentofu/    ← the same main.tf, run with OpenTofu
 ├── reference/           ← lookup: interfaces side by side, troubleshooting
 ├── sample-data/         ← fictitious data shared by recipes
 ├── docs/                ← PDF guides

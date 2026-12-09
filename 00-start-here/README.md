@@ -10,7 +10,7 @@ Everything you need once, before any recipe: setup, the three objects every reci
 | [Reference](../reference/) | "What was the command, the format, the fix?" | You need a specific fact |
 | [Sample data](../sample-data/) | — | A recipe needs input files |
 
-A recipe is self-contained: it creates what it needs and runs without the others. Inside a recipe, each **interface** (`sdk/`, `cli/`, later `terraform/`) reaches the same result with a different tool.
+A recipe is self-contained: it creates what it needs and runs without the others. Inside a recipe, each **interface** (`sdk/`, `cli/`, `terraform/`) reaches the same result with a different tool.
 
 ## Setup
 
@@ -55,6 +55,8 @@ TF_VAR_organization_id=00000000-0000-0000-0000-000000000000
 ```
 
 Find it on the [Organization settings](https://platform.claude.com/settings/organization) page of the Claude Console, or in the output of `ant auth status`.
+
+The `opentofu/` notebooks need [OpenTofu](https://opentofu.org/docs/intro/install/) **1.11 or later** instead, and the same variable.
 
 **5. Open a notebook**
 
