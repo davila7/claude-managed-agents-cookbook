@@ -115,3 +115,7 @@ The full setup, including the `ant` CLI for the `cli/` notebooks and Terraform o
 ├── docs/                ← PDF guides
 └── CLAUDE.md            ← repo rules for Claude Code
 ```
+
+## License
+
+[MIT](LICENSE)
