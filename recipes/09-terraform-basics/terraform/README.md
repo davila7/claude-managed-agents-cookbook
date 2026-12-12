@@ -50,7 +50,8 @@ session = client.beta.sessions.create(**json.loads(outputs["session_request"]["v
 - **Deletion protection is on by default.** A protected resource can't be destroyed until an earlier apply sets `deletion_protection = false`. This recipe creates both resources with protection off so that it can clean up in one step. Leave it on for real agents.
 - **Every change to the agent publishes a new version.** `anthropic_beta_agent.assistant.version` starts at 1. A session that names a version stays on it.
 - **State is sensitive.** `terraform.tfstate` stores the system prompt in plain text and the ids of your organization. It is gitignored. For real use, keep state in an encrypted remote backend.
-- **The lock file is committed.** `.terraform.lock.hcl` pins the provider release until you run `terraform init -upgrade`.
+- **The lock file is committed.** `.terraform.lock.hcl` pins the provider release. The notebook runs `terraform init -lockfile=readonly`, which stops if the download doesn't match the lock file instead of updating it. The release changes only when you run `terraform init -upgrade`.
+- ⚠️ **HashiCorp security incident, December 2026.** This recipe does not use HCP Terraform. What that means for it, and what to avoid for now, is in the [security note](../SECURITY-NOTE.md).
 
 ## Files
 
