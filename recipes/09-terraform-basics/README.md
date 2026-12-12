@@ -11,6 +11,8 @@
 
 There is no `sdk/` or `cli/` folder here: creating the same agent with SDK calls or with `ant apply` is recipe [01 · Basics](../01-basics/). Terraform defines the agent and the environment, and the notebook runs the session with the SDK, because sessions aren't Terraform resources. How the interfaces differ is in [reference/interfaces.md](../../reference/interfaces.md).
 
+> ⚠️ **HashiCorp security incident, December 2026 (HCSEC-2026-64).** This recipe runs the Terraform CLI locally and does not use HCP Terraform. Read the [security note](SECURITY-NOTE.md) before you upgrade Terraform or the provider.
+
 ## Before you run it
 
 | | |

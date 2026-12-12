@@ -31,7 +31,7 @@ tofu destroy       →  delete the environment, archive the agent
 
 ## Things to know
 
-- **The signature check is skipped.** `tofu init` prints: `Signature validation was skipped due to the registry not containing GPG keys for this provider`. OpenTofu still checks the download against the checksums in `.terraform.lock.hcl`, so the committed lock file is the only verification. Don't delete it.
+- **The signature check is skipped.** `tofu init` prints: `Signature validation was skipped due to the registry not containing GPG keys for this provider`. OpenTofu still checks the download against the checksums in `.terraform.lock.hcl`, so the committed lock file is the only verification. Don't delete it. The notebook runs `tofu init -lockfile=readonly`, which stops on a mismatch instead of updating the file.
 - **One lock file serves one tool.** The lock entry names the registry. Run `tofu init` in a folder that holds Terraform's lock file and OpenTofu replaces the `registry.terraform.io` entry with its own. That is why this interface has its own folder. In your own project, pick one tool per configuration.
 - **`required_version` applies to OpenTofu's own version.** `main.tf` asks for `>= 1.11`, and OpenTofu compares that with its version number, not with Terraform's.
 - **Everything in [`../terraform/README.md`](../terraform/README.md) still applies:** deletion protection, a new agent version on every change, state that holds the system prompt in plain text.
